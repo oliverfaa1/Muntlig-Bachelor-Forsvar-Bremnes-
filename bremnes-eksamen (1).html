@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bremnes Seashore — Eksamensforberedelse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1419;
+    --bg-elev: #11202a;
+    --bg-card: #162a36;
+    --ink: #e8e4d8;
+    --ink-dim: #8a9ba8;
+    --ink-muted: #5d6e7a;
+    --accent: #d4a574;        /* premium gold/salmon — BÖMLO-feel */
+    --accent-cool: #4a9a8f;   /* deep teal — havet */
+    --accent-warm: #c97b5c;   /* salmon flesh */
+    --line: rgba(232, 228, 216, 0.08);
+    --line-strong: rgba(232, 228, 216, 0.18);
+    --correct: #6fb585;
+    --wrong: #d97757;
+    --shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(74, 154, 143, 0.12), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 100%, rgba(212, 165, 116, 0.08), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ---------- HEADER ---------- */
+  header {
+    position: relative;
+    z-index: 2;
+    padding: 32px 48px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .brand-mark {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .brand-mark em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .brand-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+
+  .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    text-align: right;
+  }
+  .meta strong { color: var(--accent); font-weight: 500; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    z-index: 2;
+    padding: 80px 48px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px;
+    align-items: end;
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-tag::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.95;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 32px;
+    padding-bottom: 8px;
+  }
+  .stat-block .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 6px;
+  }
+  .stat-block .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .stat-block .stat-value .unit {
+    font-size: 14px;
+    color: var(--ink-dim);
+    margin-left: 4px;
+    font-weight: 400;
+  }
+
+  /* ---------- NAV TABS ---------- */
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(11, 20, 25, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 0 48px;
+  }
+  .tabs-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-inner::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--ink-dim);
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 22px 24px;
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tab-btn .tab-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--accent); }
+  .tab-btn.active .tab-num { color: var(--accent); }
+  .tab-btn.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px; left: 24px; right: 24px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  /* ---------- MAIN ---------- */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 48px 120px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-header {
+    margin-bottom: 48px;
+    max-width: 720px;
+  }
+  .panel-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+  }
+  .panel-title {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .panel-title em { font-style: italic; color: var(--accent); }
+  .panel-desc {
+    font-size: 16px;
+    color: var(--ink-dim);
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  /* ---------- FLASHCARDS ---------- */
+  .topic-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+  .topic-chip {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    color: var(--ink-dim);
+    padding: 10px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 0;
+  }
+  .topic-chip:hover {
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  .topic-chip.active {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .card-deck {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .card-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin: 0 20px;
+    position: relative;
+  }
+  .progress-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+
+  .flashcard {
+    perspective: 1500px;
+    height: 400px;
+    cursor: pointer;
+    margin-bottom: 32px;
+  }
+  .flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+  }
+
+  .card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-elev));
+    border-color: var(--accent);
+  }
+
+  .card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    margin-bottom: 24px;
+  }
+  .card-question {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    line-height: 1.3;
+    font-weight: 400;
+    color: var(--ink);
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  .card-answer {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+  .card-answer::-webkit-scrollbar { width: 4px; }
+  .card-answer::-webkit-scrollbar-thumb { background: var(--line-strong); }
+  .card-answer strong { color: var(--accent); font-weight: 600; }
+
+  .card-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-hint::before {
+    content: "↻";
+    color: var(--accent);
+  }
+
+  .card-controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+  .ctrl-btn {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 14px 32px;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .ctrl-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .ctrl-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .ctrl-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+  .ctrl-btn.primary:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  /* ---------- QUIZ ---------- */
+  .quiz-container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .quiz-question {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 48px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .q-meta .score { color: var(--accent); }
+
+  .q-text {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    line-height: 1.3;
+    font-weight: 400;
+    margin-bottom: 32px;
+    color: var(--ink);
+  }
+
+  .q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .q-option {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    padding: 18px 24px;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    line-height: 1.5;
+  }
+  .q-option:hover:not(:disabled) {
+    border-color: var(--line-strong);
+    transform: translateX(4px);
+  }
+  .q-option:disabled { cursor: default; }
+  .q-option .opt-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 600;
+    min-width: 20px;
+  }
+  .q-option.correct {
+    border-color: var(--correct);
+    background: rgba(111, 181, 133, 0.08);
+  }
+  .q-option.correct .opt-letter { color: var(--correct); }
+  .q-option.wrong {
+    border-color: var(--wrong);
+    background: rgba(217, 119, 87, 0.08);
+  }
+  .q-option.wrong .opt-letter { color: var(--wrong); }
+
+  .q-feedback {
+    margin-top: 24px;
+    padding: 24px;
+    background: var(--bg-elev);
+    border-left: 3px solid var(--accent);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-dim);
+    display: none;
+  }
+  .q-feedback.show { display: block; animation: fadeIn 0.3s ease; }
+  .q-feedback strong { color: var(--accent); }
+
+  .q-actions {
+    margin-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .quiz-result {
+    text-align: center;
+    padding: 60px 48px;
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    box-shadow: var(--shadow);
+  }
+  .quiz-result .big-score {
+    font-family: 'Fraunces', serif;
+    font-size: 96px;
+    color: var(--accent);
+    line-height: 1;
+    margin: 24px 0;
+    font-weight: 300;
+  }
+  .quiz-result .big-score .total {
+    color: var(--ink-muted);
+    font-size: 48px;
+  }
+  .quiz-result h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 32px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .quiz-result p {
+    color: var(--ink-dim);
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+
+  /* ---------- KEY FACTS ---------- */
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .fact-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 32px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .fact-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+  .fact-card::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, transparent 50%, rgba(212, 165, 116, 0.08) 50%);
+  }
+  .fact-card .fact-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-bottom: 16px;
+  }
+  .fact-card .fact-value {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1.1;
+    margin-bottom: 12px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .fact-card .fact-value .unit {
+    font-size: 14px;
+    color: var(--ink-dim);
+    margin-left: 4px;
+    font-weight: 400;
+  }
+  .fact-card .fact-desc {
+    font-size: 13px;
+    color: var(--ink-dim);
+    line-height: 1.5;
+  }
+
+  .facts-section {
+    margin-bottom: 56px;
+  }
+  .facts-section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .facts-section-line {
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+    margin-bottom: 24px;
+  }
+
+  /* ---------- DEFENSE TIPS ---------- */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .tip-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 32px;
+    position: relative;
+  }
+  .tip-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 64px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 16px;
+    opacity: 0.6;
+  }
+  .tip-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .tip-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-dim);
+  }
+  .tip-card strong { color: var(--ink); font-weight: 500; }
+
+  /* ---------- DRILL (random) ---------- */
+  .drill-stage {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 56px 48px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .drill-stage .drill-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    margin-bottom: 24px;
+  }
+  .drill-stage .drill-q {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 48px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .drill-stage .drill-a {
+    background: var(--bg-elev);
+    padding: 32px;
+    text-align: left;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    border-left: 3px solid var(--accent);
+    margin-bottom: 32px;
+    display: none;
+  }
+  .drill-stage .drill-a.show { display: block; animation: fadeIn 0.3s; }
+  .drill-stage .drill-a strong { color: var(--accent); }
+  .drill-timer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.15em;
+    margin-bottom: 32px;
+  }
+  .drill-timer span { color: var(--accent); }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 40px 48px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  footer span { color: var(--accent); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    header, .hero, .tabs, main, footer { padding-left: 24px; padding-right: 24px; }
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding-top: 48px;
+    }
+    .hero h1 { font-size: 56px; }
+    .panel-title { font-size: 36px; }
+    .card-face, .quiz-question, .drill-stage { padding: 32px 24px; }
+    .flashcard { height: 360px; }
+    .card-question, .drill-stage .drill-q, .q-text { font-size: 22px; }
+    .quiz-result .big-score { font-size: 72px; }
+    .quiz-result .big-score .total { font-size: 36px; }
+    .tab-btn { padding: 18px 16px; font-size: 12px; }
+  }
+
+  /* selection */
+  ::selection { background: var(--accent); color: var(--bg); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">Bremnes <em>Seashore</em></div>
+    <div class="brand-sub">Eksamensforberedelse / 2026</div>
+  </div>
+  <div class="meta">
+    Mundtlig forsvar · <strong>90 min</strong> · Gruppe Fri-175243-39
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="hero-tag">Bachelorprosjekt · Verdiansettelse</div>
+    <h1>Klar for å forsvare <em>4.257</em> MNOK.</h1>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-block">
+      <div class="stat-label">DCF Equity Value</div>
+      <div class="stat-value">4.257<span class="unit">MNOK</span></div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">WACC</div>
+      <div class="stat-value">8,62<span class="unit">%</span></div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">Football Field</div>
+      <div class="stat-value">3.9–4.3<span class="unit">MNOK</span></div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">Monte Carlo</div>
+      <div class="stat-value">4.334<span class="unit">MNOK</span></div>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-panel="flashcards"><span class="tab-num">01</span>Flashcards</button>
+    <button class="tab-btn" data-panel="quiz"><span class="tab-num">02</span>Quiz</button>
+    <button class="tab-btn" data-panel="drill"><span class="tab-num">03</span>Lyn-drill</button>
+    <button class="tab-btn" data-panel="facts"><span class="tab-num">04</span>Nøkkeltall</button>
+    <button class="tab-btn" data-panel="tips"><span class="tab-num">05</span>Eksamenstips</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ====== FLASHCARDS ====== -->
+  <section class="panel active" id="flashcards">
+    <div class="panel-header">
+      <div class="panel-eyebrow">01 · Flashcards</div>
+      <h2 class="panel-title">Drill <em>kjernebegrepene</em></h2>
+      <p class="panel-desc">Klikk kortet for å snu det. Velg tema for å fokusere drillen — alt fra WACC-komponenter til VRIO-vurderinger og Monte Carlo-tolkning.</p>
+    </div>
+
+    <div class="topic-selector" id="topic-selector"></div>
+
+    <div class="card-deck">
+      <div class="card-progress">
+        <span id="card-counter">01 / 01</span>
+        <div class="progress-bar"><div class="progress-fill" id="card-progress"></div></div>
+        <span id="card-topic">—</span>
+      </div>
+
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-inner">
+          <div class="card-face card-front">
+            <div class="card-label">Spørsmål</div>
+            <div class="card-question" id="card-q"></div>
+            <div class="card-hint">Klikk for å snu</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-label">Svar</div>
+            <div class="card-answer" id="card-a"></div>
+            <div class="card-hint">Klikk for å snu tilbake</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-controls">
+        <button class="ctrl-btn" id="card-prev">← Forrige</button>
+        <button class="ctrl-btn primary" id="card-flip">Snu kortet</button>
+        <button class="ctrl-btn" id="card-next">Neste →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== QUIZ ====== -->
+  <section class="panel" id="quiz">
+    <div class="panel-header">
+      <div class="panel-eyebrow">02 · Quiz</div>
+      <h2 class="panel-title">Test deg selv <em>som sensor</em></h2>
+      <p class="panel-desc">10 spørsmål trukket fra oppgavens kjerne — strategi, metode, verdsettelse og M&A. Hvert svar er forklart med side- og kapittelreferanse.</p>
+    </div>
+    <div class="quiz-container" id="quiz-container"></div>
+  </section>
+
+  <!-- ====== DRILL ====== -->
+  <section class="panel" id="drill">
+    <div class="panel-header">
+      <div class="panel-eyebrow">03 · Lyn-drill</div>
+      <h2 class="panel-title">Tilfeldige <em>sensor-spørsmål</em></h2>
+      <p class="panel-desc">Trykk for å trekke et tilfeldig spørsmål. Gi deg selv 30 sekunder på å formulere svaret i hodet før du avslører fasiten — slik trener du muntlig respons.</p>
+    </div>
+
+    <div class="drill-stage">
+      <div class="drill-type" id="drill-type">— Trykk start —</div>
+      <div class="drill-q" id="drill-q">Klikk «Trekk nytt spørsmål» for å begynne</div>
+      <div class="drill-timer" id="drill-timer"></div>
+      <div class="drill-a" id="drill-a"></div>
+      <div class="card-controls">
+        <button class="ctrl-btn" id="drill-show">Vis svar</button>
+        <button class="ctrl-btn primary" id="drill-next">Trekk nytt spørsmål</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FACTS ====== -->
+  <section class="panel" id="facts">
+    <div class="panel-header">
+      <div class="panel-eyebrow">04 · Nøkkeltall</div>
+      <h2 class="panel-title">Tall du <em>må</em> kunne i søvne</h2>
+      <p class="panel-desc">Sensor kommer til å plukke disse tallene ut av oppgaven. Lær dem så godt at du kan resitere dem uten manuskript.</p>
+    </div>
+    <div id="facts-container"></div>
+  </section>
+
+  <!-- ====== TIPS ====== -->
+  <section class="panel" id="tips">
+    <div class="panel-header">
+      <div class="panel-eyebrow">05 · Eksamenstips</div>
+      <h2 class="panel-title">Eksamensforløpet, <em>steg for steg</em></h2>
+      <p class="panel-desc">Basert på CBS-manualen for HA-bachelorprojekt 2026, afsnit 4. Forberedelse er forskjellen på 7 og 12.</p>
+    </div>
+    <div class="tips-grid" id="tips-container"></div>
+  </section>
+
+</main>
+
+<footer>
+  Bygd for <span>Frederik, Christopher &amp; Oliver</span> · Eksamen uke 24–25, juni 2026 · Lykke til
+</footer>
+
+<script>
+/* =============================================================
+   DATA
+   ============================================================= */
+
+const FLASHCARDS = {
+  "Problemformulering": [
+    {
+      q: "Hva er prosjektets problemformulering?",
+      a: "<strong>Hva er den estimerte stand-alone verdien av Bremnes Seashore AS per 31.12.2025, basert på en strategisk og finansiell analyse av selskapet?</strong> Merk: <strong>stand-alone</strong> betyr at synergi-effekter fra eventuelle transaksjoner er ekskludert fra selve verdiestimatet — disse drøftes separat i M&A-kapitlet."
+    },
+    {
+      q: "Hva er den vitenskapsteoretiske posisjonen i oppgaven?",
+      a: "Oppgaven kombinerer en <strong>deduktiv tilnærming</strong> (anvender etablerte rammeverk som DCF, CAPM, PESTEL, Porter, VRIO) med en <strong>kvalitativ og kvantitativ datatriangulering</strong>. Primærdata fra intervju med CFO Kalleberg suppleres med sekundærdata fra årsrapporter, Kontali og bransjeanalytikere."
+    },
+    {
+      q: "Hvilke avgrensninger gjøres i oppgaven?",
+      a: "<strong>Stand-alone-verdi</strong> per 31.12.2025 — synergi-effekter inkluderes ikke i punktestimatet. Informasjonsstopp er satt. Verdsettelsen ser bort fra eventuelle eierspesifikke skattemessige forhold. Multippelanalysen er en supplerende krysstest, ikke primær metode."
+    },
+    {
+      q: "Hvorfor er DCF valgt som primær verdsettelsesmetode?",
+      a: "DCF <strong>forankrer verdsettelsen i selskapets egne kontantstrømmer, kapitalstruktur og strategiske utvikling</strong>, og fanger selskapsspesifikke verdidrivere som relativ prising mot peers ikke gjør. Spesielt viktig for et unotert, familieeid selskap der peers har annen størrelse, kapitalstruktur og eierform."
+    }
+  ],
+  "Strategisk analyse": [
+    {
+      q: "Hva er konklusjonen fra PESTEL-analysen?",
+      a: "Tre dominerende ytre drivere: <strong>(1) Grunnrenteskatt 25%</strong> + 22% selskapsskatt med bunnfradrag 70 MNOK, <strong>(2) Trafikklyssystemet</strong> som regulerer kapasitetsvekst, og <strong>(3) Handelspolitikk</strong> — eksport til 150+ land. Etterspørsel vokser raskere enn tilbud (7% vs 3% årlig mot 2029)."
+    },
+    {
+      q: "Forklar Porter's Five Forces-konklusjonen for lakseoppdrett.",
+      a: "<strong>Nye aktører:</strong> Lav trussel (konsesjon ~94 MNOK, lang prosess). <strong>Leverandører:</strong> Høy makt (fôr utgjør ~50% av kost, dominert av Skretting, Cargill, BioMar). <strong>Kunder:</strong> Moderat — laks er råvare, men premiumsegment gir prismakt. <strong>Substitutter:</strong> Lav kortsiktig (plantebasert protein vokser, men lavt omega-3). <strong>Rivalisering:</strong> Høy — Mowi har 25-30% globalt; konsolideringspress."
+    },
+    {
+      q: "Hvilke fire kapabiliteter analyseres i VRIO, og hva er konklusjonen for hver?",
+      a: "<strong>1) LiveColdFish:</strong> Varig konkurransefortrinn (alle 4 kriterier). <strong>2) BÖMLO-merkevare:</strong> Varig konkurransefortrinn. <strong>3) H82-pakkeriet:</strong> Midlertidig fortrinn (kan replikeres). <strong>4) Vertikalt integrert verdikjede:</strong> Konkurransemessig paritet — verdifull og organisert, men ikke sjelden eller vanskelig å imitere."
+    },
+    {
+      q: "Hva er LiveColdFish-teknologien, og hvorfor er den verdifull?",
+      a: "Patentert slaktemetode siden 1990-tallet basert på <strong>naturlig nedkjøling av levende laks med dypvann</strong>. Senker kjernetemperatur før avliving og utsetter dødsstivheten, hvilket muliggjør <strong>pre-rigor-filetering</strong> tidligere enn konvensjonelt. Gir fastere tekstur, jevnere pigmentering og lengre holdbarhet — HoReCa- og dagligvare-kunder betaler premium for dette."
+    },
+    {
+      q: "Hva er Bremnes Seashores største strategiske svakheter?",
+      a: "<strong>Geografisk konsentrasjon på Vestlandet</strong> (sykdomsutbrudd / lokalitetstap kan ramme hardt), <strong>begrenset forhandlingsmakt mot fôrleverandører</strong> (fôr er ~50% av kostnadsbasen), og <strong>lavere skala</strong> enn Mowi/SalMar gir høyere enhetskostnader. Profit margin er konsekvent lavere enn peers."
+    }
+  ],
+  "Finansiell analyse": [
+    {
+      q: "Hva er ROIC for Bremnes Seashore i analyseperioden, og hvordan ligger den vs. peers?",
+      a: "ROIC har ligget <strong>mellom 4,2% og 7,5%</strong> i 2021-2025. I 2025 passerer Bremnes for første gang peer-gjennomsnittet med <strong>7,1% mot 5,9%</strong>. Driveren er en <strong>høy turnover rate</strong> — selskapet omsetter investert kapital 2-3x raskere enn peers, mens profit margin er konsekvent lavere."
+    },
+    {
+      q: "Hvorfor reformuleres regnskapet?",
+      a: "Tradisjonelle regnskap blander drifts- og finansieringsposter, og er ikke strukturert for å synliggjøre operasjonell lønnsomhet og verdiskapning. Reformulering separerer <strong>driftsrelaterte vs. finansielle vs. ikke-driftsrelaterte poster</strong>, slik at man kan isolere de underliggende verdidriverne. Følger Koller et al. (2020, s. 205)."
+    },
+    {
+      q: "Hvordan utvikler den finansielle giringen seg, og hvorfor er det relevant?",
+      a: "Finansiell giring har steget fra <strong>20,7% i 2021 til 57,8% i 2025</strong>, drevet av investeringene i ny foredlingsfabrikk og IT-system. Det forsterker ROE-utviklingen, men <strong>verdiskapningen for eierne avhenger nå av at ROIC fortsetter å overstige lånekostnaden</strong>. Økt giring = økt finansiell risiko."
+    },
+    {
+      q: "Hva er Bremnes Seashores slaktevolum og omsetning i 2025?",
+      a: "<strong>Slaktevolum: 30.629 tonn</strong>. <strong>Omsetning: 4.667 MNOK</strong>. Til sammenligning slaktet Mowi mer enn dobbelt så mye som SalMar (bransje #2) i 2024 — Bremnes er en signifikant mindre, men premium-posisjonert aktør."
+    }
+  ],
+  "DCF & WACC": [
+    {
+      q: "Hva er WACC-estimatet og hva er de tre komponentene?",
+      a: "<strong>WACC = 8,62%</strong>. Komponenter: <strong>(1) Kapitalstruktur:</strong> 60% EK / 40% gjeld (D/E = 0,67). <strong>(2) Egenkapitalkostnad:</strong> 11,60% (størrelsesjustert, via CAPM med peer-beta). <strong>(3) Fremmedkapitalkostnad etter skatt:</strong> 4,13%."
+    },
+    {
+      q: "Skriv ned WACC-formelen.",
+      a: "<strong>WACC = (D/V) × kd × (1 − Tm) + (E/V) × ke</strong><br><br>Hvor D/V og E/V er målsatte markedsverdivekter, kd er fremmedkapitalkostnad, ke er egenkapitalkostnad, og Tm er marginal selskapsskatt. Kilde: Koller et al. (2020, s. 305)."
+    },
+    {
+      q: "Hvorfor 60/40 kapitalstruktur og ikke peers' 70/30?",
+      a: "Per 31.12.2025 har Bremnes om lag <strong>50/50 EK/gjeld</strong>, løftet av investeringene 2023-2024. CFO Kalleberg uttaler at selskapet sikter på <strong>over 40% EK</strong> for robust finansiering, og at gjelden er på vei ned. Målsatt struktur settes derfor til <strong>60% EK / 40% gjeld</strong> — en mellomting som reflekterer både ledelsens målsetning og at peers ligger lavere på gjeld."
+    },
+    {
+      q: "Hvorfor brukes peer-beta i CAPM, og hva er utfordringen?",
+      a: "Bremnes er <strong>unotert</strong> — ingen observerbar aksjekurs gir direkte beta. Vi <strong>låner beta fra børsnoterte peers</strong> (Mowi, SalMar, Lerøy, Grieg, Bakkafrost), unleverer (Hamada) og releverer til Bremnes' målstruktur. Utfordring: peers har andre størrelser, produktmiks og kapitalstrukturer — derav den <strong>størrelsesjusterte</strong> egenkapitalkostnaden."
+    },
+    {
+      q: "Hvordan modelleres NWC i prognoseperioden?",
+      a: "<strong>Days outstanding-tilnærming</strong>: DIO (varelager), DRO (kundefordringer) og DPO (leverandørgjeld). Historisk DIO steg fra 65,7 dager i 2021 til 96,1 dager i 2025. Vi bruker <strong>gjennomsnitt av siste to år</strong> og holder konstant gjennom prognoseperioden, hvilket gir stabil NWC-andel på <strong>23,4% av total operating revenue</strong>."
+    },
+    {
+      q: "Hvordan håndteres grunnrenteskatten i prognosen?",
+      a: "I tråd med CFO Kalleberg sin vurdering: selskapet <strong>betaler trolig ikke grunnrenteskatt på kort sikt</strong> (under bunnfradraget på 70 MNOK + biologiske år gjør produksjon variabel), men det <strong>blir aktuelt på lengre sikt</strong> ved kapasitetsutvidelse. Modelleres derfor som gradvis innfasing i terminalperioden."
+    },
+    {
+      q: "Hvilken egenkapitalverdi gir DCF-modellen?",
+      a: "<strong>4.257 MNOK</strong> per 31.12.2025, etter illikviditetsrabatt. Dette er prosjektets primære verdiestimat og inkluderer både budsjettperioden (eksplisitt prognose) og terminalverdien (Gordon Growth med g=2,0%)."
+    }
+  ],
+  "Multippel-analyse": [
+    {
+      q: "Hva er forskjellen på handelsmultipler og transaksjonsmultipler?",
+      a: "<strong>Handelsmultipler (trading):</strong> Implisert verdi fra børsnoterte peers' nåværende markedsverdier — gir en <strong>stand-alone, minoritetsposisjon-pris</strong>. <strong>Transaksjonsmultipler (deal):</strong> Faktiske oppkjøpspriser i sammenlignbare transaksjoner — inneholder <strong>kontrollpremie og synergiforventninger</strong>, derav systematisk høyere verdier."
+    },
+    {
+      q: "Hvilke multipler brukes, og hvorfor?",
+      a: "<strong>Handelsmultipler:</strong> P/B og EV/EBITDA — fanger henholdsvis bokført kapitalverdi og driftslønnsomhet. <strong>Transaksjonsmultipler:</strong> EV/EBIT og EV/EBITDA — standard i M&A og fanger inntjeningskraft. EV-multipler er foretrukket fordi de er <strong>kapitalstrukturuavhengige</strong>."
+    },
+    {
+      q: "Hva er resultatene fra multippelanalysene?",
+      a: "<strong>Handelsmultipler:</strong> 3.479 MNOK. <strong>Transaksjonsmultipler:</strong> 4.478 MNOK. DCF gir 4.257 MNOK midt imellom. Avvik forklares av at handelsmultipler ikke fanger Bremnes' premium-posisjonering, og transaksjonsmultipler inkluderer kontrollpremie."
+    },
+    {
+      q: "Hvorfor er handelsmultippelanalysen mest beheftet med usikkerhet for Bremnes?",
+      a: "Bremnes er <strong>unotert</strong>, mens peers er børsnoterte aktører med <strong>annen størrelse, kapitalstruktur og eierform</strong>. Koller et al. (2020, s. 203) påpeker at avvik DCF vs. multippel <strong>ikke nødvendigvis indikerer modellfeil</strong>, men kan reflektere at selskapet forventes å prestere annerledes enn peers."
+    }
+  ],
+  "Sensitivitet & Monte Carlo": [
+    {
+      q: "Hvorfor er WACC og terminalvekst (g) de mest sensitive parameterne?",
+      a: "Terminalverdien beregnes som <strong>FCFFn+1 / (WACC − g)</strong>. Når WACC og g nærmer seg hverandre, vokser terminalverdien <strong>asymptotisk</strong>. En endring på ±1pp i begge variabler spenner egenkapitalverdien fra <strong>3.240 til 6.155 MNOK</strong> — derav nødvendigheten av sensitivitetsanalyse."
+    },
+    {
+      q: "Hva er hovedfunnet fra Monte Carlo-simuleringen?",
+      a: "100.000 iterasjoner med <strong>triangulære fordelinger</strong> på 8 input-variabler. <strong>Median: 4.279 MNOK</strong>. <strong>Gjennomsnitt: 4.334 MNOK</strong>. 90%-konfidensintervall: 3.147–5.701 MNOK. DCF-baseline (4.257) ligger tett på medianen — <strong>baseline-estimatet er robust</strong>. Fordelingen er høyreskjev pga. WACC/g-dynamikken."
+    },
+    {
+      q: "Hvorfor triangulær fordeling i Monte Carlo?",
+      a: "Triangulær fordeling er <strong>hensiktsmessig når historiske data er begrensede</strong>, men hvor <strong>ledelsens forventninger og peer-data gir grunnlag for å fastsette et intervall og en mest sannsynlig verdi</strong>. Krever bare tre parametere: min, base, max. Kilde: Damodaran (2018, s. 61)."
+    },
+    {
+      q: "Hva er Football Field-diagrammet, og hva er det vektede gjennomsnittet?",
+      a: "Football Field viser <strong>verdsettelsesintervallet</strong> fra hver av de fire metodene (DCF, Monte Carlo, handelsmultipler, transaksjonsmultipler) i samme figur. Vekting: <strong>40% intrinsiske (DCF + MC), 40% handelsmultipler, 20% transaksjonsmultipler</strong>. Vektet snitt: <strong>4.096 MNOK</strong>. Endelig intervall: <strong>3.900–4.300 MNOK</strong>."
+    },
+    {
+      q: "Hvorfor får transaksjonsmultiplene lavere vekt i Football Field?",
+      a: "De inneholder <strong>kontrollpremie og synergiforventninger</strong>, og overstiger dermed systematisk stand-alone-verdien. Lavere vekt (20%) sikrer at <strong>synergieffekter ikke får uforholdsmessig stor påvirkning på stand-alone estimatet</strong>, samtidig som metoden fortsatt bidrar med empirisk referansepunkt fra reelle transaksjoner."
+    }
+  ],
+  "M&A & konklusjon": [
+    {
+      q: "Hvem fremstår som mest sannsynlig industriell kjøper, og hvorfor?",
+      a: "<strong>Grieg Seafood</strong> — basert på (1) <strong>geografisk nærhet</strong> (Vestlandet), (2) <strong>finansiell kapasitet</strong>, (3) <strong>potensialet for offentlig notering</strong>. Industriell kjøper gir størst synergipotensial: salgs-, innkjøps- og kostnadssynergier. PE/finansielle kjøpere er også relevante, drevet av strukturelle vekstutsikter."
+    },
+    {
+      q: "Hva er den endelige konklusjonen på problemformuleringen?",
+      a: "<strong>Egenkapitalverdien til Bremnes Seashore per 31.12.2025 estimeres til 4.257 MNOK (DCF).</strong> Punktestimatet validers av Monte Carlo-medianen (4.279 MNOK) og rammes inn av et samlet verdsettelsesintervall på 3.900–4.300 MNOK fra Football Field. I en faktisk transaksjon vil en kjøper realistisk betale mer enn stand-alone pga. kontrollpremie og synergier."
+    },
+    {
+      q: "Hva er de viktigste begrensningene ved analysen?",
+      a: "(1) Verdsettelse av <strong>unotert selskap</strong> uten observerbar markedspris — beta og kapitalstruktur estimert via peers. (2) <strong>Skjønnsmessige forutsetninger</strong> i DCF — særlig terminalledd. (3) <strong>Begrenset historisk datagrunnlag</strong> for Monte Carlo-fordelingene. (4) Stand-alone-fokus utelukker synergier som er reelle i transaksjonskontekst."
+    },
+    {
+      q: "Hvorfor er det forsvarlig å presentere et intervall fremfor punktestimat?",
+      a: "Sikrer at det <strong>ikke trekkes slutninger som overgår det empiriske og teoretiske grunnlaget</strong> (Hansen, 2026, slide 13). Verdsettelsen avhenger av mange parametere med iboende usikkerhet — et intervall <strong>kommuniserer usikkerheten ærlig</strong> og er mer informativt for en eventuell investor eller styre enn et falskt presist punktestimat."
+    }
+  ]
+};
+
+const QUIZ_QUESTIONS = [
+  {
+    q: "Hva er den estimerte stand-alone egenkapitalverdien av Bremnes Seashore fra DCF-modellen per 31.12.2025?",
+    options: ["3.479 MNOK", "4.257 MNOK", "4.334 MNOK", "4.478 MNOK"],
+    correct: 1,
+    expl: "DCF-modellen gir 4.257 MNOK. 3.479 er handelsmultipler, 4.334 er Monte Carlo-gjennomsnitt, og 4.478 er transaksjonsmultipler (sistnevnte inneholder kontrollpremie)."
+  },
+  {
+    q: "Hva er Bremnes Seashores estimerte WACC?",
+    options: ["7,42%", "8,62%", "9,15%", "10,80%"],
+    correct: 1,
+    expl: "WACC = 8,62%, basert på 60/40 EK/gjeld, ke = 11,60% (CAPM med peer-beta), kd etter skatt = 4,13%."
+  },
+  {
+    q: "Hvilken VRIO-kapabilitet vurderes som varig konkurransefortrinn (alle 4 kriterier)?",
+    options: ["H82-pakkeriet", "Vertikalt integrert verdikjede", "LiveColdFish-teknologien", "Foredlingsfabrikken på Bømlo"],
+    correct: 2,
+    expl: "LiveColdFish OG BÖMLO-merkevaren tilfredsstiller alle 4 VRIO-kriterier. H82 er midlertidig fortrinn, og verdikjeden er kun konkurransemessig paritet."
+  },
+  {
+    q: "Hvorfor er DCF valgt fremfor multippelanalysen som primær metode?",
+    options: [
+      "DCF gir alltid høyere verdiestimat",
+      "Multippelanalyse er ikke akademisk anerkjent",
+      "DCF fanger selskapsspesifikke verdidrivere, mens peers har annen størrelse/kapitalstruktur/eierform",
+      "Multippelanalyse kan ikke brukes på unoterte selskaper"
+    ],
+    correct: 2,
+    expl: "DCF forankrer verdien i Bremnes' egne kontantstrømmer og strategi. Multippelanalyse på et unotert selskap er mer usikker fordi peers er børsnoterte aktører med ulik størrelse, kapitalstruktur og eierform."
+  },
+  {
+    q: "Hva sier Monte Carlo-simuleringen om DCF-baseline?",
+    options: [
+      "Baseline er klart for høyt — sann verdi er ~3.500 MNOK",
+      "Baseline ligger tett på medianen (4.279) og er robust",
+      "Baseline har 100% sannsynlighet for å være korrekt",
+      "Baseline overstiger 95%-percentilen"
+    ],
+    correct: 1,
+    expl: "Median = 4.279 MNOK, gjennomsnitt = 4.334 MNOK. DCF-baseline (4.257) ligger så tett på medianen at punktestimatet vurderes som representativt for fordelingen — robust under kombinert usikkerhet."
+  },
+  {
+    q: "Hvorfor får transaksjonsmultiplene kun 20% vekt i Football Field-diagrammet?",
+    options: [
+      "Det er for få sammenlignbare transaksjoner",
+      "De inneholder kontrollpremie og synergier — vil systematisk overstige stand-alone-verdi",
+      "Transaksjonsdata er ofte upålitelige",
+      "Bare børsnoterte selskaper bør sammenlignes"
+    ],
+    correct: 1,
+    expl: "Transaksjonsmultipler reflekterer faktiske oppkjøpspriser som inneholder kontrollpremie og synergiforventninger. Lavere vekt sikrer at synergieffekter ikke får uforholdsmessig stor påvirkning på stand-alone-estimatet."
+  },
+  {
+    q: "Hva er hovedforklaringen på at Bremnes Seashore har lavere profit margin enn peers, men passerer peer-gjennomsnittet på ROIC i 2025?",
+    options: [
+      "Lavere skatt enn peers",
+      "Høyere turnover rate — omsetter investert kapital 2-3x raskere enn peers",
+      "Lavere kapitalkrav fra eiere",
+      "Salg av eiendeler"
+    ],
+    correct: 1,
+    expl: "Dekomponeringen av ROIC viser at Bremnes har konsekvent lavere profit margin, men kompenserer med en betydelig høyere turnover rate (omløpshastighet). Det er den effektive kapitalutnyttelsen som driver lønnsomheten."
+  },
+  {
+    q: "Hvilken kapitalstruktur (D/E) brukes som målstruktur i WACC-beregningen, og hvorfor?",
+    options: [
+      "30/70 — fordi peers ligger der",
+      "50/50 — fordi det er nåværende balanse",
+      "40/60 — kompromiss mellom nåværende 50/50 og peers' 70/30, i tråd med CFOs målsetning >40% EK",
+      "70/30 — etter ledelsens uttalte ønske"
+    ],
+    correct: 2,
+    expl: "Nåværende ~50/50 er løftet av investeringene 2023-2024. CFO Kalleberg sikter på >40% EK. Peers ligger rundt 70/30. Målstruktur settes derfor til 60% EK / 40% gjeld for fremtidig budsjettering."
+  },
+  {
+    q: "Hvilken laksepris-endring i 2 NOK/kg gir omtrent hvor stort utslag i egenkapitalverdien?",
+    options: [
+      "~25 MNOK",
+      "~75 MNOK",
+      "~150 MNOK",
+      "~500 MNOK"
+    ],
+    correct: 2,
+    expl: "En endring i spotprisen på 2 NOK/kg (≈2,5% av basisestimatet) gir et utslag i egenkapitalverdi på i overkant av 150 MNOK ved uendret WACC. Sensitiviteten understreker hvor mye prisbevegelser betyr for et oppdrettsselskap."
+  },
+  {
+    q: "I følge oppgavens M&A-analyse: Hvilken industriell aktør fremstår som mest sannsynlig kjøper?",
+    options: ["Mowi", "SalMar", "Grieg Seafood", "Lerøy Seafood"],
+    correct: 2,
+    expl: "Grieg Seafood — kombinasjon av geografisk nærhet (Vestlandet), finansiell kapasitet og potensialet for offentlig notering gjør Grieg til den mest relevante kandidaten."
+  }
+];
+
+const KEY_FACTS = {
+  "Verdsettelse": [
+    { label: "DCF Equity Value", value: "4.257", unit: "MNOK", desc: "Primær verdiestimat per 31.12.2025, etter illikviditetsrabatt" },
+    { label: "Monte Carlo Median", value: "4.279", unit: "MNOK", desc: "Median fra 100.000 iterasjoner — bekrefter DCF-baseline" },
+    { label: "Monte Carlo Snitt", value: "4.334", unit: "MNOK", desc: "Gjennomsnitt fra simuleringen (høyreskjev fordeling)" },
+    { label: "Handelsmultipler", value: "3.479", unit: "MNOK", desc: "P/B og EV/EBITDA fra børsnoterte peers" },
+    { label: "Transaksjonsmultipler", value: "4.478", unit: "MNOK", desc: "EV/EBIT og EV/EBITDA fra sammenlignbare M&A-deals" },
+    { label: "Football Field Range", value: "3.900–4.300", unit: "MNOK", desc: "Endelig stand-alone-intervall, vektet snitt 4.096 MNOK" }
+  ],
+  "WACC-komponenter": [
+    { label: "WACC", value: "8,62", unit: "%", desc: "Vektet gjennomsnittlig kapitalkostnad" },
+    { label: "Egenkapitalkostnad", value: "11,60", unit: "%", desc: "Størrelsesjustert, via CAPM med peer-beta" },
+    { label: "Fremmedkap.-kost (e.skatt)", value: "4,13", unit: "%", desc: "kd × (1 − Tm)" },
+    { label: "Kapitalstruktur EK", value: "60", unit: "%", desc: "Målsatt egenkapital-vekt" },
+    { label: "Kapitalstruktur Gjeld", value: "40", unit: "%", desc: "Målsatt gjeld-vekt, D/E = 0,67" },
+    { label: "Terminalvekst (g)", value: "2,0", unit: "%", desc: "Langsiktig nominell BNP-vekst" }
+  ],
+  "Drift & marked": [
+    { label: "Slaktevolum 2025", value: "30.629", unit: "tonn", desc: "vs. peers som Mowi (>500.000 tonn globalt)" },
+    { label: "Omsetning 2025", value: "4.667", unit: "MNOK", desc: "Total operating revenue" },
+    { label: "EBITDA-margin 2025", value: "8,7", unit: "%", desc: "Lavere enn peers, mål: top-kvartil innen 2028" },
+    { label: "ROIC 2025", value: "7,1", unit: "%", desc: "Passerte peer-snitt (5,9%) for første gang" },
+    { label: "Finansiell giring 2025", value: "57,8", unit: "%", desc: "Opp fra 20,7% i 2021 etter store investeringer" },
+    { label: "NWC-andel", value: "23,4", unit: "%", desc: "Av total operating revenue — DIO 96 dager" }
+  ],
+  "Bransje & politikk": [
+    { label: "Grunnrenteskatt", value: "25", unit: "%", desc: "Effektiv sats fra 2023, i tillegg til 22% selskapsskatt" },
+    { label: "Bunnfradrag grunnrente", value: "70", unit: "MNOK", desc: "Skåner mindre aktører — utløses ved høy laksepris" },
+    { label: "Produksjonsavgift", value: "90", unit: "øre/kg", desc: "Økt fra 56 øre/kg ifm. ny havbruksbeskatning" },
+    { label: "Maks tillatt biomasse (MTB)", value: "930.000", unit: "tonn", desc: "Total i Norge — 1.126 konsesjoner à 780 tonn" },
+    { label: "Etterspørselsvekst", value: "7", unit: "% p.a.", desc: "Global laksetterspørsel mot 2029" },
+    { label: "Tilbudsvekst", value: "3", unit: "% p.a.", desc: "Begrenset av biologiske og regulatoriske rammer" }
+  ]
+};
+
+const DEFENSE_TIPS = [
+  {
+    n: "01",
+    title: "Innledningen — 0-10 min",
+    body: "Dere kan bruke <strong>opptil 10 minutter</strong> på å redegjøre kort for oppgavens bidrag, kommentere meningsforstyrrende feil og gi utdypende kommentarer. <strong>Tips:</strong> Lag en strammet 5-7 min variant så dere har tid til buffer. Hver av dere bør ha en tydelig rolle: én eier strategi, én eier verdsettelse, én eier sensitivitet/M&A."
+  },
+  {
+    n: "02",
+    title: "Diskusjonen — sensors spørsmål",
+    body: "Formålet er å teste <strong>metodisk, empirisk og teoretisk beredskap</strong>. Forvent spørsmål som «hvorfor brukte dere triangulær fordeling i Monte Carlo?», «hvorfor ikke H-modell?», «hvordan ville en endring i grunnrenteskatten påvirke estimatet?». Øv på å svare med struktur: <strong>(1) påstand, (2) begrunnelse, (3) referanse til oppgaven eller pensum</strong>."
+  },
+  {
+    n: "03",
+    title: "Husk: helhetsbedømmelse",
+    body: "Karakteren er en <strong>samlet bedømmelse av det skriftlige produktet og den muntlige prestasjonen</strong>. En svak forsvarsrunde kan trekke karakteren ned selv for en sterk oppgave — og omvendt. Bedømmelsen er primært faglig og metodisk, men formidlingsevne teller med."
+  },
+  {
+    n: "04",
+    title: "Individuell vurdering i gruppe",
+    body: "Selv om dere møter samlet, gis det <strong>individuelle karakterer</strong>. Sensor og censor vil <strong>sørge for at alle får tilstrekkelig taletid</strong>. Forberedelse: Sørg for at alle tre kan svare på alle deler av oppgaven, ikke bare «sine» kapitler. Avtal på forhånd hvem som tar første respons på hvilke temaer."
+  },
+  {
+    n: "05",
+    title: "Tre klassiske felle-spørsmål",
+    body: "<strong>(1)</strong> «Hvorfor stoler dere på CFO-intervjuet?» → Begrunn datatriangulering. <strong>(2)</strong> «Er Monte Carlo egentlig informativ med subjektive fordelinger?» → Forsvar triangulær fordeling (Damodaran 2018, s. 61). <strong>(3)</strong> «Hva er ulempene ved deres metode?» → Vis at dere kjenner svakhetene — det viser modenhet."
+  },
+  {
+    n: "06",
+    title: "Pensum-koblinger",
+    body: "Sensor vil teste om dere kan <strong>relatere teorier til pensum i valgfaget</strong>. Kjernekildene: <strong>Koller et al. (2020)</strong> for DCF/WACC, <strong>Plenborg & Kinserdal (2026)</strong> for unoterte selskaper, <strong>Barney & Hesterly (2007)</strong> for VRIO, <strong>Porter (2008)</strong> for Five Forces, <strong>Damodaran (2018)</strong> for Monte Carlo. Kunne sidetallene."
+  },
+  {
+    n: "07",
+    title: "Praktisk dag-til-dag",
+    body: "<strong>Eksamen avholdes uke 24-25 (juni 2026).</strong> Sted og tid kommer på Digital Eksamen (DE). Møt 15 min før. Ta med printet versjon av oppgaven med post-it-tabs på de viktige tabellene (WACC, DCF, Football Field, sensitivitet). Sensor har lest oppgaven nylig — dere har skrevet den for over en måned siden. <strong>Repetér.</strong>"
+  },
+  {
+    n: "08",
+    title: "Hvis dere blir stille",
+    body: "Det er <strong>bedre å si «kan jeg få et øyeblikk til å tenke»</strong> enn å svare uten å vite hva man sier. Eller: «Det er et godt spørsmål — kan vi vri det litt? Slik som vi tenkte på det i kapittel X…». Tar dere kontroll på rammen, kan dere svare innenfor det dere er trygge på."
+  }
+];
+
+/* =============================================================
+   STATE & INIT
+   ============================================================= */
+
+let activeTopics = Object.keys(FLASHCARDS);
+let activeTopic = "Alle temaer";
+let cardIdx = 0;
+let cards = [];
+
+function buildCardPool() {
+  if (activeTopic === "Alle temaer") {
+    cards = [];
+    Object.entries(FLASHCARDS).forEach(([topic, arr]) => {
+      arr.forEach(c => cards.push({...c, topic}));
+    });
+  } else {
+    cards = FLASHCARDS[activeTopic].map(c => ({...c, topic: activeTopic}));
+  }
+  cardIdx = 0;
+  renderCard();
+}
+
+/* ----- Tab navigation ----- */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.panel).classList.add('active');
+    window.scrollTo({ top: document.querySelector('.tabs').offsetTop - 1, behavior: 'smooth' });
+  });
+});
+
+/* ----- Topic selector ----- */
+function renderTopicSelector() {
+  const cont = document.getElementById('topic-selector');
+  const all = ["Alle temaer", ...Object.keys(FLASHCARDS)];
+  cont.innerHTML = all.map(t =>
+    `<button class="topic-chip ${t === activeTopic ? 'active' : ''}" data-topic="${t}">${t}</button>`
+  ).join('');
+  cont.querySelectorAll('.topic-chip').forEach(c => {
+    c.addEventListener('click', () => {
+      activeTopic = c.dataset.topic;
+      renderTopicSelector();
+      buildCardPool();
+    });
+  });
+}
+
+/* ----- Flashcard rendering ----- */
+function renderCard() {
+  const card = cards[cardIdx];
+  if (!card) return;
+  const fc = document.getElementById('flashcard');
+  fc.classList.remove('flipped');
+  document.getElementById('card-q').innerHTML = card.q;
+  document.getElementById('card-a').innerHTML = card.a;
+  document.getElementById('card-counter').textContent =
+    String(cardIdx + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
+  document.getElementById('card-topic').textContent = card.topic;
+  document.getElementById('card-progress').style.width = ((cardIdx + 1) / cards.length * 100) + '%';
+  document.getElementById('card-prev').disabled = cardIdx === 0;
+  document.getElementById('card-next').disabled = cardIdx === cards.length - 1;
+}
+
+document.getElementById('flashcard').addEventListener('click', () => {
+  document.getElementById('flashcard').classList.toggle('flipped');
+});
+document.getElementById('card-flip').addEventListener('click', (e) => {
+  e.stopPropagation();
+  document.getElementById('flashcard').classList.toggle('flipped');
+});
+document.getElementById('card-prev').addEventListener('click', () => {
+  if (cardIdx > 0) { cardIdx--; renderCard(); }
+});
+document.getElementById('card-next').addEventListener('click', () => {
+  if (cardIdx < cards.length - 1) { cardIdx++; renderCard(); }
+});
+
+/* ----- Quiz ----- */
+let quizIdx = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let quizOrder = [];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  quizIdx = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  quizOrder = shuffle(QUIZ_QUESTIONS.map((_, i) => i));
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const cont = document.getElementById('quiz-container');
+  if (quizIdx >= quizOrder.length) {
+    const pct = Math.round(quizScore / quizOrder.length * 100);
+    let verdict = "";
+    if (pct >= 90) verdict = "Sensor-nivå. Dere er klare.";
+    else if (pct >= 70) verdict = "Solid. Repetér de spørsmålene dere bommet på.";
+    else if (pct >= 50) verdict = "Halvveis. Flere runder med flashcards anbefales.";
+    else verdict = "Mer repetisjon trengs — start med flashcards og kom tilbake.";
+
+    cont.innerHTML = `
+      <div class="quiz-result">
+        <div class="panel-eyebrow">Resultat</div>
+        <div class="big-score">${quizScore}<span class="total">/${quizOrder.length}</span></div>
+        <h2>${pct}% riktig</h2>
+        <p>${verdict}</p>
+        <button class="ctrl-btn primary" onclick="startQuiz()">Start på nytt</button>
+      </div>`;
+    return;
+  }
+
+  const q = QUIZ_QUESTIONS[quizOrder[quizIdx]];
+  quizAnswered = false;
+  cont.innerHTML = `
+    <div class="quiz-question">
+      <div class="q-meta">
+        <span>Spørsmål ${String(quizIdx + 1).padStart(2,'0')} / ${String(quizOrder.length).padStart(2,'0')}</span>
+        <span class="score">Score: ${quizScore}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-options">
+        ${q.options.map((opt, i) => `
+          <button class="q-option" data-i="${i}">
+            <span class="opt-letter">${String.fromCharCode(65 + i)}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="q-feedback" id="q-feedback"></div>
+      <div class="q-actions">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-muted);letter-spacing:0.1em;text-transform:uppercase;" id="hint-text">Velg et svar</span>
+        <button class="ctrl-btn primary" id="quiz-next" style="display:none;">Neste →</button>
+      </div>
+    </div>`;
+
+  cont.querySelectorAll('.q-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const i = parseInt(btn.dataset.i);
+      const correct = q.correct;
+
+      cont.querySelectorAll('.q-option').forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === correct) b.classList.add('correct');
+        if (idx === i && i !== correct) b.classList.add('wrong');
+      });
+      if (i === correct) quizScore++;
+
+      const fb = document.getElementById('q-feedback');
+      fb.innerHTML = `<strong>${i === correct ? 'Riktig.' : 'Feil.'}</strong> ${q.expl}`;
+      fb.classList.add('show');
+
+      document.getElementById('hint-text').style.display = 'none';
+      document.getElementById('quiz-next').style.display = 'block';
+      document.getElementById('quiz-next').addEventListener('click', () => {
+        quizIdx++;
+        renderQuiz();
+      });
+    });
+  });
+}
+
+/* ----- Drill (random question) ----- */
+function pullDrill() {
+  const pool = [];
+  Object.entries(FLASHCARDS).forEach(([topic, arr]) => {
+    arr.forEach(c => pool.push({...c, topic}));
+  });
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById('drill-type').textContent = '— ' + pick.topic + ' —';
+  document.getElementById('drill-q').innerHTML = pick.q;
+  document.getElementById('drill-a').innerHTML = pick.a;
+  document.getElementById('drill-a').classList.remove('show');
+
+  // 30-sec timer
+  let t = 30;
+  const tEl = document.getElementById('drill-timer');
+  if (window.drillTimer) clearInterval(window.drillTimer);
+  tEl.innerHTML = `Tenketid: <span>${String(t).padStart(2,'0')}</span> sek`;
+  window.drillTimer = setInterval(() => {
+    t--;
+    if (t < 0) {
+      clearInterval(window.drillTimer);
+      tEl.innerHTML = `<span>Tid er ute — vis svaret</span>`;
+      return;
+    }
+    tEl.innerHTML = `Tenketid: <span>${String(t).padStart(2,'0')}</span> sek`;
+  }, 1000);
+}
+
+document.getElementById('drill-next').addEventListener('click', pullDrill);
+document.getElementById('drill-show').addEventListener('click', () => {
+  document.getElementById('drill-a').classList.add('show');
+  if (window.drillTimer) clearInterval(window.drillTimer);
+  document.getElementById('drill-timer').innerHTML = '<span>Svar avslørt</span>';
+});
+
+/* ----- Facts ----- */
+function renderFacts() {
+  const cont = document.getElementById('facts-container');
+  cont.innerHTML = Object.entries(KEY_FACTS).map(([section, facts]) => `
+    <div class="facts-section">
+      <h3 class="facts-section-title">${section}</h3>
+      <div class="facts-section-line"></div>
+      <div class="facts-grid">
+        ${facts.map(f => `
+          <div class="fact-card">
+            <div class="fact-label">${f.label}</div>
+            <div class="fact-value">${f.value}<span class="unit">${f.unit}</span></div>
+            <div class="fact-desc">${f.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ----- Tips ----- */
+function renderTips() {
+  const cont = document.getElementById('tips-container');
+  cont.innerHTML = DEFENSE_TIPS.map(t => `
+    <div class="tip-card">
+      <div class="tip-num">${t.n}</div>
+      <h3>${t.title}</h3>
+      <p>${t.body}</p>
+    </div>
+  `).join('');
+}
+
+/* ----- Boot ----- */
+renderTopicSelector();
+buildCardPool();
+startQuiz();
+renderFacts();
+renderTips();
+
+/* Keyboard shortcuts */
+document.addEventListener('keydown', (e) => {
+  const active = document.querySelector('.panel.active').id;
+  if (active === 'flashcards') {
+    if (e.key === 'ArrowLeft' && cardIdx > 0) { cardIdx--; renderCard(); }
+    if (e.key === 'ArrowRight' && cardIdx < cards.length - 1) { cardIdx++; renderCard(); }
+    if (e.key === ' ') { e.preventDefault(); document.getElementById('flashcard').classList.toggle('flipped'); }
+  }
+});
+</script>
+
+</body>
+</html>
